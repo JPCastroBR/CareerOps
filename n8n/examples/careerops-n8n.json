@@ -1,0 +1,622 @@
+{
+  "id": "Yah1J1MCvcOh4UWO",
+  "name": "careerops-n8n",
+  "active": true,
+  "nodes": [
+    {
+      "parameters": {
+        "model": "deepseek-v4-pro",
+        "options": {
+          "maxTokens": 7000,
+          "temperature": 0.1,
+          "topP": 0.9
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatDeepSeek",
+      "typeVersion": 1,
+      "position": [
+        -1680,
+        832
+      ],
+      "id": "9bdb1313-29d6-4814-a27c-5ad304e86d99",
+      "name": "DeepSeek Chat Model"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "careerops-jobs",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -2128,
+        576
+      ],
+      "id": "80d12633-32be-46e7-8bba-4892268754a7",
+      "name": "Webhook1",
+      "executeOnce": false
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "SEU_SPREADSHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Jobs"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "title": "={{ $('Webhook1').item.json.body.title }}",
+            "company": "={{ $('Webhook1').item.json.body.company }}",
+            "location": "={{ $('Webhook1').item.json.body.location }}",
+            "job_url": "={{ $('Webhook1').item.json.body.job_url }}",
+            "description": "={{ $('Webhook1').item.json.body.description }}",
+            "Score": "={{ JSON.parse($('Basic LLM Chain1').item.json.text.replace(/```json|```/g, '')).score }}",
+            "Apply": "Não",
+            "is_remote": "={{ $('Webhook1').item.json.body.is_remote }}",
+            "job_level": "={{ $('Webhook1').item.json.body.job_level }}",
+            "job_type": "={{ $('Webhook1').item.json.body.job_type }}",
+            "job_function": "={{ $('Webhook1').item.json.body.job_function }}",
+            "OBS": "={{ JSON.parse($('Basic LLM Chain1').item.json.text.replace(/```json|```/g, '')).justificativa }}",
+            "Date": "={{ $now.format('dd-MM-yyyy') }}",
+            "CORRECAO_RESUMO_ATS": "={{ JSON.parse($('Basic LLM Chain1').item.json.text.replace(/```json|```/g, '')).CORRECAO_RESUMO_ATS }}",
+            "SKILLS_DA_VAGA": "={{ JSON.parse($('Basic LLM Chain1').item.json.text.replace(/```json|```/g, '')).SKILLS_DA_VAGA }}",
+            "Entrevista": "Não"
+          },
+          "matchingColumns": [
+            "job_url"
+          ],
+          "schema": [
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Apply",
+              "displayName": "Apply",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Entrevista",
+              "displayName": "Entrevista",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Score",
+              "displayName": "Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "job_url",
+              "displayName": "job_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "company",
+              "displayName": "company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "title",
+              "displayName": "title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "OBS",
+              "displayName": "OBS",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "job_function",
+              "displayName": "job_function",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "job_type",
+              "displayName": "job_type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "job_level",
+              "displayName": "job_level",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "is_remote",
+              "displayName": "is_remote",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "location",
+              "displayName": "location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "description",
+              "displayName": "description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "CORRECAO_RESUMO_ATS",
+              "displayName": "CORRECAO_RESUMO_ATS",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "SKILLS_DA_VAGA",
+              "displayName": "SKILLS_DA_VAGA",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -880,
+        480
+      ],
+      "id": "03ba4895-bfda-4cdc-9f4e-e23322dcad0b",
+      "name": "Append or update row in sheet2"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Título: {{ $('Webhook1').item.json.body.title }}\nEmpresa: {{ $('Webhook1').item.json.body.company }}\nLocal: {{ $('Webhook1').item.json.body.location }}\nDescrição: {{ $('Webhook1').item.json.body.description }}\n\nRETORNE SOMENTE JSON:\n\n{\n  \"score\": 0,\n  \"justificativa\": \"Máximo 30 palavras.\",\n  \"CORRECAO_RESUMO_ATS\": \"70-120 palavras.\",\n  \"SKILLS_DA_VAGA\": {\n    \"hands_on\": [],\n    \"relacionadas\": [],\n    \"conhecimento\": [],\n    \"ausentes\": []\n  }\n}",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "={{ $('Webhook1').item.json.body.system_prompt }}\n\nPERFIL (fonte de verdade):\n{{ $('Webhook1').item.json.body.profile_context || $json.content }}"
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        -1552,
+        576
+      ],
+      "id": "af524313-c96d-45fc-a292-9194161a5dd3",
+      "name": "Basic LLM Chain1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "f5e30623-5d75-4823-b2d5-ba5e75eb6707",
+              "leftValue": "={{ JSON.parse($('Basic LLM Chain1').item.json.text.replace(/```json|```/g, '')).score }}",
+              "rightValue": 71,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -1216,
+        576
+      ],
+      "id": "5405c037-1e5d-475b-a617-9fe9a61de11a",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "SEU_SPREADSHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 942345717,
+          "mode": "list",
+          "cachedResultName": "Rejected-Jobs"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "title": "={{ $('Webhook1').item.json.body.title }}",
+            "company": "={{ $('Webhook1').item.json.body.company }}",
+            "location": "={{ $('Webhook1').item.json.body.location }}",
+            "job_url": "={{ $('Webhook1').item.json.body.job_url }}",
+            "description": "={{ $('Webhook1').item.json.body.description }}",
+            "Score": "={{ JSON.parse($('Basic LLM Chain1').item.json.text.replace(/```json|```/g, '')).score }}",
+            "Visto?": "={{ JSON.parse($('Basic LLM Chain1').item.json.text.replace(/```json|```/g, '')).justificativa }}",
+            "Apply": "Não",
+            "is_remote": "={{ $('Webhook1').item.json.body.is_remote }}",
+            "job_level": "={{ $('Webhook1').item.json.body.job_level }}",
+            "job_type": "={{ $('Webhook1').item.json.body.job_type }}",
+            "job_function": "={{ $('Webhook1').item.json.body.job_function }}",
+            "Date": "={{ $now.format('dd-MM-yyyy') }}",
+            "CORRECAO_RESUMO_ATS": "={{ JSON.parse($('Basic LLM Chain1').item.json.text.replace(/```json|```/g, '')).CORRECAO_RESUMO_ATS }}",
+            "SKILLS_DA_VAGA": "={{ JSON.parse($('Basic LLM Chain1').item.json.text.replace(/```json|```/g, '')).SKILLS_DA_VAGA }}"
+          },
+          "matchingColumns": [
+            "job_url"
+          ],
+          "schema": [
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Apply",
+              "displayName": "Apply",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Score",
+              "displayName": "Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "job_url",
+              "displayName": "job_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Visto?",
+              "displayName": "Visto?",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "title",
+              "displayName": "title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "job_function",
+              "displayName": "job_function",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "job_type",
+              "displayName": "job_type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "job_level",
+              "displayName": "job_level",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "is_remote",
+              "displayName": "is_remote",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "company",
+              "displayName": "company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "location",
+              "displayName": "location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "description",
+              "displayName": "description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "CORRECAO_RESUMO_ATS",
+              "displayName": "CORRECAO_RESUMO_ATS",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "SKILLS_DA_VAGA",
+              "displayName": "SKILLS_DA_VAGA",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -880,
+        704
+      ],
+      "id": "3bb1456f-746f-4c46-af49-6abd2cd72a69",
+      "name": "Append or update row in sheet3"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "get",
+        "documentURL": "SEU_DOC_ID_EN"
+      },
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        -1776,
+        576
+      ],
+      "id": "8cdfb2ce-2771-448f-aedf-140e3e49bf86",
+      "name": "Get a document1"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -1472,
+        848
+      ],
+      "id": "bfba766f-a541-4458-af5b-81da32884c3a",
+      "name": "OpenAI Chat Model"
+    }
+  ],
+  "connections": {
+    "DeepSeek Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook1": {
+      "main": [
+        [
+          {
+            "node": "Get a document1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain1": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Append or update row in sheet3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a document1": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        []
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  }
+}
